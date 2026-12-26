@@ -1,5 +1,5 @@
 // Guarda tudo no aparelho para abrir sem internet. A página vem da rede quando há conexão, para receber versões novas.
-const C='floresta-540a661b1d54',ARQ=['./','jogo.bin?540a661b1d54','bicicleta.bin?540a661b1d54','rio.bin?540a661b1d54','manifest.webmanifest','icone-192.png','icone-512.png'];
+const C='floresta-394525d19338',ARQ=['./','jogo.bin?394525d19338','bicicleta.bin?394525d19338','rio.bin?394525d19338','manifest.webmanifest','icone-192.png','icone-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(ARQ.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('floresta-')&&k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
