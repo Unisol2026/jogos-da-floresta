@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#12332f"><title>Jogos da Floresta</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icone-192.png">
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#12332f"><title>Jogos da Floresta</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-192.png">
 <style>
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#12332f;color:#fff6dc;font:18px/1.5 system-ui,sans-serif}
 body{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 0,#2f7a5c,#12332f 70%)}
@@ -11,7 +11,7 @@ input{background:#fff6dc;color:#1d3a2f}input:focus-visible,button:focus-visible{
 <div id="abrindo"><p>Abrindo o jogo…</p></div>
 <form id="f" hidden><p>Peça a um adulto para digitar a senha. Só é preciso uma vez neste aparelho.</p><label for="s">Senha</label><input id="s" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" required><button id="b">Entrar</button></form><p id="aviso" role="status"></p></main>
 <script>
-const V='81b70d381adc',ITER=1200000,$=i=>document.getElementById(i),aviso=t=>$('aviso').textContent=t;
+const V='c0ee0421f8b0',ITER=1200000,$=i=>document.getElementById(i),aviso=t=>$('aviso').textContent=t;
 const norma=s=>s.normalize('NFD').replace(/[^a-zA-Z]/g,'').toLowerCase();
 // A chave fica guardada no aparelho de forma que nem a própria página consegue lê-la de volta.
 const bd=(modo,f)=>new Promise((ok,no)=>{const a=indexedDB.open('floresta',1);a.onupgradeneeded=()=>a.result.createObjectStore('c');a.onerror=()=>no(a.error);a.onsuccess=()=>{const t=a.result.transaction('c',modo),q=f(t.objectStore('c'));t.oncomplete=()=>{a.result.close();ok(q.result)};t.onerror=()=>no(t.error)}});
@@ -22,7 +22,9 @@ const decifra=async(k,n)=>{const d=await pega(n);const z=await crypto.subtle.dec
 async function abre(k){const html=await decifra(k);return()=>{window.abreJogo=n=>decifra(k,n);document.open();document.write(html);document.close()}}
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 const pede=()=>{$('abrindo').hidden=true;$('f').hidden=false};
-(async()=>{let k;try{k=await bd('readonly',s=>s.get('k'))}catch{}if(!k){pede();pega().catch(()=>{});return}
+const velho=!window.DecompressionStream||!window.crypto?.subtle||!document.createElement('canvas').getContext('webgl');
+(async()=>{if(velho){$('abrindo').hidden=true;aviso('O navegador deste aparelho é antigo e não consegue abrir o jogo. Atualize o Chrome (no iPhone ou iPad, atualize o sistema) e tente de novo.');return}
+  let k;try{k=await bd('readonly',s=>s.get('k'))}catch{}if(!k){pede();pega().catch(()=>{});return}
   try{(await abre(k))()}catch(e){pede();if(e.message==='rede'||e instanceof TypeError)aviso('Sem conexão. Tente de novo quando houver internet.');}})();
 $('f').onsubmit=async e=>{e.preventDefault();$('b').disabled=true;aviso('Conferindo…');
   try{const d=await pega(),base=await crypto.subtle.importKey('raw',new TextEncoder().encode(norma($('s').value)),'PBKDF2',false,['deriveKey']);
