@@ -11,7 +11,7 @@ input{background:#fff6dc;color:#1d3a2f}input:focus-visible,button:focus-visible{
 <div id="abrindo"><p>Abrindo o jogo…</p></div>
 <form id="f" hidden><p>Peça a um adulto para digitar a senha. Só é preciso uma vez neste aparelho.</p><label for="s">Senha</label><input id="s" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" required><button id="b">Entrar</button></form><p id="aviso" role="status"></p></main>
 <script>
-const V='978abbbcb00b',ITER=1200000,$=i=>document.getElementById(i),aviso=t=>$('aviso').textContent=t;
+const V='9562fffbcb29',ITER=1200000,$=i=>document.getElementById(i),aviso=t=>$('aviso').textContent=t;
 const norma=s=>s.normalize('NFD').replace(/[^a-zA-Z]/g,'').toLowerCase();
 // A chave fica guardada no aparelho de forma que nem a própria página consegue lê-la de volta.
 const bd=(modo,f)=>new Promise((ok,no)=>{const a=indexedDB.open('floresta',1);a.onupgradeneeded=()=>a.result.createObjectStore('c');a.onerror=()=>no(a.error);a.onsuccess=()=>{const t=a.result.transaction('c',modo),q=f(t.objectStore('c'));t.oncomplete=()=>{a.result.close();ok(q.result)};t.onerror=()=>no(t.error)}});
